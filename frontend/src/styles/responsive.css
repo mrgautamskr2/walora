@@ -1,0 +1,599 @@
+/* ==========================================================================
+   Walora · Responsive styles
+   Breakpoints: 1280 · 1180 · 1024 (sidebar off-canvas) · 900 (auth) · 768 · 560
+   ========================================================================== */
+
+/* Large desktops / small laptops */
+@media (max-width: 1280px) {
+  .page-content {
+    padding: 24px 24px 48px;
+  }
+
+  .navbar {
+    padding: 13px 24px;
+  }
+
+  .stat-grid {
+    grid-template-columns: 1.35fr 1fr 1fr;
+  }
+
+  .stat-grid .stat-card--budget {
+    grid-column: 1 / -1;
+  }
+
+  .stat-card--budget {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+    align-items: center;
+    column-gap: 22px;
+    min-height: 0;
+  }
+
+  .stat-card--budget .stat-card__top {
+    grid-column: 1 / -1;
+  }
+
+  .stat-card--budget > .budget-bar,
+  .stat-card--budget > .stat-card__meta--budget,
+  .stat-card--budget > .stat-card__empty-title,
+  .stat-card--budget > .stat-card__empty-text,
+  .stat-card--budget > .stat-card__cta {
+    grid-column: 2;
+  }
+
+  .stat-card--budget > .stat-card__value {
+    grid-column: 1;
+    grid-row: 2 / span 2;
+    align-self: center;
+    margin: 0;
+  }
+
+  .expense-form__grid {
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+}
+
+/* Tablets landscape */
+@media (max-width: 1180px) {
+  .dash-grid--charts,
+  .dash-grid--lower {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .report-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .settings-layout {
+    grid-template-columns: minmax(0, 1fr) 340px;
+  }
+
+  .expense-form__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .expense-form__aside {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .report-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .insights-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .category-grid {
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  }
+}
+
+/* Off-canvas sidebar */
+@media (max-width: 1024px) {
+  .sidebar {
+    transform: translateX(-104%);
+    transition: transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.26s ease;
+    box-shadow: none;
+    will-change: transform;
+  }
+
+  .sidebar--open {
+    transform: translateX(0);
+    box-shadow: 24px 0 60px -20px rgba(4, 24, 18, 0.55);
+  }
+
+  .sidebar__close {
+    display: inline-grid;
+  }
+
+  .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 65;
+    border: none;
+    padding: 0;
+    background: rgba(4, 20, 16, 0.5);
+    backdrop-filter: blur(2px);
+    animation: fadeIn 0.18s ease;
+  }
+
+  .app-main {
+    margin-left: 0;
+  }
+
+  .navbar__menu {
+    display: inline-grid;
+  }
+
+  .settings-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .settings-side {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+/* Auth layout stacks */
+@media (max-width: 900px) {
+  .auth-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .auth-brand {
+    padding: 22px 24px 24px;
+    gap: 18px;
+  }
+
+  .auth-brand__body {
+    padding: 8px 0 0;
+  }
+
+  .auth-brand__title {
+    margin-top: 12px;
+    font-size: clamp(26px, 6vw, 34px);
+  }
+
+  .auth-preview,
+  .auth-features,
+  .auth-brand__foot {
+    display: none;
+  }
+
+  .auth-panel {
+    align-items: flex-start;
+    padding: 24px 18px 44px;
+  }
+
+  .auth-card {
+    max-width: 480px;
+    padding: 26px 22px 24px;
+    border-radius: 22px;
+  }
+
+  .profile-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .profile-side {
+    position: static;
+  }
+
+  .profile-summary {
+    align-items: center;
+  }
+}
+
+/* Tablets portrait */
+@media (max-width: 768px) {
+  .page-content {
+    padding: 18px 16px 40px;
+  }
+
+  .navbar {
+    padding: 11px 16px;
+    gap: 10px;
+  }
+
+  .navbar__title {
+    font-size: 17.5px;
+  }
+
+  .navbar__subtitle {
+    display: none;
+  }
+
+  .navbar__add span {
+    display: none;
+  }
+
+  .navbar__add {
+    width: 40px;
+    padding: 0;
+  }
+
+  .user-menu__name {
+    display: none;
+  }
+
+  .user-menu__trigger {
+    padding: 0 7px 0 4px;
+  }
+
+  .stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .stat-grid .stat-card--budget {
+    grid-column: 1 / -1;
+  }
+
+  .stat-card {
+    min-height: 138px;
+    padding: 16px 16px 14px;
+  }
+
+  .stat-card--hero {
+    grid-column: 1 / -1;
+  }
+
+  .card--pad {
+    padding: 18px 16px;
+  }
+
+  .chart-card,
+  .recent-card,
+  .category-overview,
+  .glance-card,
+  .method-card,
+  .breakdown-card,
+  .top-expenses-card,
+  .tools-card {
+    padding: 18px 16px 14px;
+  }
+
+  .welcome {
+    padding: 20px 18px;
+    border-radius: 22px;
+  }
+
+  .welcome__actions {
+    width: 100%;
+  }
+
+  .welcome__actions .btn {
+    flex: 1 1 auto;
+  }
+
+  .pie-layout {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .pie-canvas {
+    margin: 0 auto;
+  }
+
+  .pie-legend {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 14px;
+  }
+
+  .pie-legend__more {
+    grid-column: 1 / -1;
+    padding-left: 17px;
+  }
+
+  .filter-row--top {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-field--sort {
+    width: 100%;
+  }
+
+  .filter-row--selects .filter-field--sort {
+    flex: 1 1 100%;
+  }
+
+  .filter-row--selects .filter-reset {
+    flex: 1 1 100%;
+  }
+
+  .expense-form__aside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .form-grid-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .amount-date-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .report-toolbar,
+  .history-toolbar,
+  .analytics-toolbar {
+    align-items: stretch;
+  }
+
+  .report-toolbar__actions,
+  .history-toolbar__actions,
+  .analytics-toolbar__actions {
+    width: 100%;
+  }
+
+  .report-toolbar__actions .btn,
+  .history-toolbar__actions .btn,
+  .analytics-toolbar__actions .btn {
+    flex: 1 1 auto;
+  }
+
+  .list-head {
+    align-items: stretch;
+  }
+
+  .list-head__actions {
+    width: 100%;
+  }
+
+  .list-head__actions .btn {
+    flex: 1 1 auto;
+  }
+
+  .list-head__divider {
+    display: none;
+  }
+
+  .list-head__stats {
+    gap: 12px 22px;
+  }
+
+  .settings-side {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .timeline-day {
+    padding: 16px 14px 8px;
+  }
+
+  .expense-item {
+    gap: 10px;
+  }
+
+  .expense-item__actions {
+    flex-direction: column;
+  }
+
+  .insight-card {
+    padding: 15px 14px;
+  }
+}
+
+/* Phones */
+@media (max-width: 560px) {
+  .page-stack {
+    gap: 14px;
+  }
+
+  .stat-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stat-card--hero,
+  .stat-grid .stat-card--budget {
+    grid-column: auto;
+  }
+
+  .stat-card--budget {
+    display: flex;
+  }
+
+  .stat-card--budget > .stat-card__value {
+    margin-top: 2px;
+  }
+
+  .stat-card {
+    min-height: 0;
+  }
+
+  .report-stats {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .mini-stat {
+    padding: 14px 14px !important;
+    align-items: center;
+  }
+
+  .insights-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .category-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .theme-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .modal-overlay {
+    padding: 12px;
+    align-items: flex-end;
+  }
+
+  .modal {
+    max-height: calc(100vh - 24px);
+    border-radius: 22px;
+  }
+
+  .modal__head {
+    padding: 18px 18px 0;
+  }
+
+  .modal__body {
+    padding: 16px 18px;
+  }
+
+  .modal__foot {
+    padding: 14px 18px 16px;
+  }
+
+  .modal__foot .btn {
+    flex: 1 1 auto;
+  }
+
+  .toast-viewport {
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    width: auto;
+  }
+
+  .auth-brand {
+    padding: 18px 18px 20px;
+  }
+
+  .auth-brand__text {
+    margin-top: 8px;
+    font-size: 13.5px;
+  }
+
+  .auth-panel {
+    padding: 18px 12px 36px;
+  }
+
+  .auth-card {
+    padding: 22px 18px 20px;
+  }
+
+  .auth-title {
+    font-size: 23px;
+  }
+
+  .welcome__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .month-nav {
+    width: 100%;
+  }
+
+  .month-nav__display {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .expense-form .amount-input input {
+    font-size: 22px;
+  }
+
+  .category-picker {
+    grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  }
+
+  .preview-card__amount {
+    font-size: 26px;
+  }
+
+  .timeline-day__head {
+    align-items: flex-start;
+  }
+
+  .timeline-day__total {
+    font-size: 16px;
+  }
+
+  .expense-item__icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+  }
+
+  .recent-item__icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+  }
+
+  .list-head__value {
+    font-size: 25px;
+  }
+
+  .pagination {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pagination__controls {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .data-action {
+    align-items: flex-start;
+  }
+
+  .data-action .btn {
+    width: 100%;
+  }
+
+  .profile-summary {
+    padding: 26px 18px 20px;
+  }
+
+  .category-overview__foot {
+    flex-wrap: wrap;
+  }
+}
+
+/* Small phones */
+@media (max-width: 380px) {
+  .navbar__right {
+    gap: 5px;
+  }
+
+  .avatar {
+    width: 36px;
+    height: 36px;
+  }
+
+  .pie-legend {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pie-legend__more {
+    grid-column: auto;
+  }
+
+  .quick-amounts .chip-btn {
+    flex: 1 1 calc(33.333% - 6px);
+    justify-content: center;
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

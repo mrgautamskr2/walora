@@ -1,0 +1,23 @@
+{
+  "name": "walora-backend",
+  "version": "1.0.0",
+  "description": "Walora - Personal Expense Tracker REST API (Express + Supabase PostgreSQL / SQLite)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch src/server.js",
+    "seed": "node --disable-warning=ExperimentalWarning src/scripts/seed.js",
+    "db:init": "node --disable-warning=ExperimentalWarning src/scripts/initDb.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.13.1"
+  }
+}
