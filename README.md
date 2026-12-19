@@ -260,31 +260,53 @@ Frontend (optional, `frontend/.env`):
 
 ## Deployment
 
-The repository is a monorepo: `frontend/` (static Vite SPA) and `backend/` (long-running
-Express API). Deploy them separately.
+The repository is a monorepo with two Vercel projects:
+
+| Project | Root Directory | Live URL |
+| --- | --- | --- |
+| Frontend (`walora`) | `frontend` | https://walora-rho.vercel.app |
+| Backend API (`walora-api`) | `backend` | https://walora-api.vercel.app/api/health |
+
+Database: **Supabase PostgreSQL** (project `walora-india`, region `ap-south-1` / Mumbai).
 
 ### Frontend on Vercel
 
 1. Import this repository in Vercel and set **Root Directory** to `frontend`
    (Framework preset: **Vite**; Build Command `npm run build`; Output Directory `dist`).
 2. Add an environment variable **`VITE_API_URL`** pointing to the deployed backend's API
-   base, for example `https://walora-api.onrender.com/api`.
+   base, e.g. `https://walora-api.vercel.app/api`.
 3. Deploy. `frontend/vercel.json` already rewrites every route to `index.html`, so
    client-side routes such as `/dashboard` and `/expenses/new` work on refresh.
 
 > Without `VITE_API_URL` the app calls `/api` on the same Vercel domain, which only works
 > if you also proxy `/api` to the backend. Set `VITE_API_URL` for a separate backend.
 
-### Backend (Render / Railway / Fly.io / any Node host)
+### Backend on Vercel (serverless)
 
-- Root Directory: `backend`
-- Build Command: `npm install`
-- Start Command: `npm start`
+`backend/api/index.js` exports a serverless handler that lazily initialises the database
+and forwards every request to the Express app; `backend/vercel.json` rewrites all paths
+to `/api` and pins the function region to Mumbai (`bom1`).
+
+1. Import the same repository as a second Vercel project with **Root Directory** `backend`
+   (Framework preset: **Express** / Other).
+2. Environment variables:
+   - `CLIENT_URL` — exact frontend origin, e.g. `https://walora-rho.vercel.app`
+     (comma-separated for multiple origins; `*` allows all)
+   - `JWT_SECRET`, `JWT_EXPIRES_IN=7d`
+   - `NODE_ENV=production`
+   - `DB_CLIENT=postgres`, `DB_SSL=true`, `DB_POOL_MAX=3`
+   - `DATABASE_URL` — Supabase **Transaction pooler** (port `6543`) or **Session pooler**
+     (port `5432`) URI, e.g.
+     `postgresql://postgres.<project-ref>:<password>@aws-0-ap-south-1.pooler.supabase.com:6543/postgres`.
+     Serverless functions are IPv4-only, so do not use the direct `db.<ref>.supabase.co`
+     host here.
+3. After changing environment variables, redeploy from the Vercel dashboard.
+
+### Backend on any Node host (Render / Railway / Fly.io)
+
+- Root Directory: `backend`, Build Command: `npm install`, Start Command: `npm start`
 - Node.js ≥ 22.5 (needed only for the SQLite fallback; PostgreSQL works on older Node too)
-- Environment variables (from `backend/.env.example`): `PORT`, `CLIENT_URL` (set it to
-  your Vercel URL, e.g. `https://walora.vercel.app`), `JWT_SECRET`, `JWT_EXPIRES_IN`,
-  `DB_CLIENT=postgres`, `DATABASE_URL` (Supabase connection string), `DB_SSL=true`.
-  `PORT` is usually provided by the host automatically.
+- Same environment variables as above; `PORT` is provided by the host automatically.
 - Tables are created automatically on first start, so no migration step is required.
 - On hosts without IPv6, use the Supabase **Session pooler** connection string.
 
